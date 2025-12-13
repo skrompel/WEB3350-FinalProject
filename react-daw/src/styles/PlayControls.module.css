@@ -1,0 +1,217 @@
+.playControls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.playButton {
+  background: transparent;
+  border: 3px solid var(--cyan-primary);
+  border-radius: 8px;
+  padding: 16px 48px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--cyan-primary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.playButton::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--cyan-glow),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.playButton:hover::before {
+  left: 100%;
+}
+
+.playButton:hover {
+  background: var(--cyan-primary);
+  color: var(--bg-dark);
+  box-shadow: 0 0 20px var(--cyan-glow), 0 0 40px var(--cyan-glow);
+  transform: translateY(-2px);
+}
+
+.playButton:active {
+  transform: translateY(0);
+}
+
+.playButton.playing {
+  border-color: var(--magenta-primary);
+  color: var(--magenta-primary);
+  animation: magenta-pulse 2s ease-in-out infinite;
+}
+
+.playButton.playing:hover {
+  background: var(--magenta-primary);
+  color: var(--bg-dark);
+  box-shadow: 0 0 20px var(--magenta-glow), 0 0 40px var(--magenta-glow);
+}
+
+.playIcon {
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 12px solid currentColor;
+}
+
+.stopIcon {
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+}
+
+.bpmControl {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 32px;
+  background: rgba(45, 38, 84, 0.4);
+  border: 2px solid var(--magenta-primary);
+  border-radius: 8px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.bpmLabel {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--magenta-primary);
+  text-transform: uppercase;
+  min-width: 60px;
+}
+
+.sliderContainer {
+  flex: 1;
+  position: relative;
+}
+
+.slider {
+  width: 100%;
+  height: 8px;
+  background: var(--purple-dark);
+  border-radius: 4px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-track {
+  width: 100%;
+  height: 8px;
+  background: var(--purple-dark);
+  border-radius: 4px;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  background: var(--magenta-primary);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 10px var(--magenta-glow);
+  transition: all 0.2s ease;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 15px var(--magenta-glow), 0 0 25px var(--magenta-glow);
+}
+
+.slider::-moz-range-track {
+  width: 100%;
+  height: 8px;
+  background: var(--purple-dark);
+  border-radius: 4px;
+}
+
+.slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  background: var(--magenta-primary);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 10px var(--magenta-glow);
+  transition: all 0.2s ease;
+}
+
+.slider::-moz-range-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 15px var(--magenta-glow), 0 0 25px var(--magenta-glow);
+}
+
+.bpmValue {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--magenta-primary);
+  min-width: 80px;
+  text-align: center;
+  text-shadow: 0 0 10px var(--magenta-glow);
+}
+
+@media (max-width: 768px) {
+  .playButton {
+    padding: 12px 36px;
+    font-size: 1rem;
+  }
+
+  .bpmControl {
+    padding: 16px 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .bpmValue {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .playButton {
+    padding: 10px 24px;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+  }
+
+  .bpmControl {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .bpmLabel {
+    font-size: 1rem;
+  }
+
+  .bpmValue {
+    font-size: 1.2rem;
+  }
+}

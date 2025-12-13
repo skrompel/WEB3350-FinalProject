@@ -1,0 +1,119 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Synthwave Color Palette */
+  --bg-dark: #0a0e27;
+  --bg-darker: #050814;
+  --cyan-primary: #00d9ff;
+  --cyan-glow: rgba(0, 217, 255, 0.5);
+  --magenta-primary: #ff006e;
+  --magenta-glow: rgba(255, 0, 110, 0.5);
+  --purple-dark: #1a1635;
+  --purple-light: #2d2654;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0c0;
+
+  /* Typography */
+  --font-display: "Orbitron", sans-serif;
+  --font-body: "Rajdhani", sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+    monospace;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-darker);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cyan-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--magenta-primary);
+}
+
+/* Selection */
+::selection {
+  background: var(--cyan-glow);
+  color: var(--text-primary);
+}
+
+/* Animations */
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 5px var(--cyan-glow), 0 0 10px var(--cyan-glow),
+      0 0 20px var(--cyan-glow);
+  }
+  50% {
+    box-shadow: 0 0 10px var(--cyan-glow), 0 0 20px var(--cyan-glow),
+      0 0 30px var(--cyan-glow), 0 0 40px var(--cyan-glow);
+  }
+}
+
+@keyframes magenta-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 5px var(--magenta-glow), 0 0 10px var(--magenta-glow),
+      0 0 20px var(--magenta-glow);
+  }
+  50% {
+    box-shadow: 0 0 10px var(--magenta-glow), 0 0 20px var(--magenta-glow),
+      0 0 30px var(--magenta-glow), 0 0 40px var(--magenta-glow);
+  }
+}
+
+@keyframes slide-in-top {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-bottom {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

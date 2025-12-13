@@ -1,0 +1,208 @@
+.app {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0e27 0%, #1a0b2e 50%, #16213e 100%);
+  padding: 20px;
+  animation: fade-in 0.8s ease-out;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.header {
+  text-align: center;
+  animation: slide-in-top 0.6s ease-out;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.logoIcon {
+  width: 0;
+  height: 0;
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  border-left: 20px solid var(--cyan-primary);
+  filter: drop-shadow(0 0 10px var(--cyan-glow));
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+.logoIcon:nth-child(3) {
+  border-left: none;
+  border-right: 20px solid var(--cyan-primary);
+  animation-delay: 0.5s;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 900;
+  letter-spacing: 8px;
+  background: linear-gradient(
+    90deg,
+    var(--cyan-primary),
+    var(--magenta-primary)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-transform: uppercase;
+  margin: 0;
+  text-shadow: 0 0 30px var(--cyan-glow);
+}
+
+.subtitle {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 4px;
+  color: var(--magenta-primary);
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.controlPanel {
+  background: rgba(26, 22, 53, 0.6);
+  border: 2px solid var(--cyan-primary);
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 0 20px var(--cyan-glow), inset 0 0 20px rgba(0, 217, 255, 0.1);
+  backdrop-filter: blur(10px);
+  animation: slide-in-top 0.8s ease-out 0.2s both;
+  position: relative;
+  z-index: 10;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+  z-index: 10;
+}
+
+.padSection {
+  background: rgba(26, 22, 53, 0.6);
+  border: 2px solid var(--cyan-primary);
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 0 20px var(--cyan-glow), inset 0 0 20px rgba(0, 217, 255, 0.1);
+  backdrop-filter: blur(10px);
+  animation: slide-in-bottom 0.8s ease-out 0.3s both;
+  position: relative;
+  z-index: 1;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.sectionIcon {
+  width: 0;
+  height: 0;
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  border-left: 20px solid var(--cyan-primary);
+  filter: drop-shadow(0 0 8px var(--cyan-glow));
+}
+
+.sectionIcon.right {
+  border-left: none;
+  border-right: 20px solid var(--cyan-primary);
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--cyan-primary);
+  text-transform: uppercase;
+  flex: 1;
+  text-align: center;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--cyan-primary);
+  letter-spacing: 2px;
+}
+
+.error {
+  background: rgba(255, 0, 110, 0.1);
+  border: 2px solid var(--magenta-primary);
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px 0;
+  color: var(--magenta-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .title {
+    font-size: 2.5rem;
+    letter-spacing: 6px;
+  }
+
+  .controlPanel,
+  .padSection {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app {
+    padding: 12px;
+  }
+
+  .title {
+    font-size: 2rem;
+    letter-spacing: 4px;
+  }
+
+  .subtitle {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+  }
+
+  .controlPanel,
+  .padSection {
+    padding: 16px;
+  }
+
+  .sectionTitle {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+  }
+
+  .logoIcon {
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-bottom: 20px solid var(--cyan-primary);
+  }
+}
